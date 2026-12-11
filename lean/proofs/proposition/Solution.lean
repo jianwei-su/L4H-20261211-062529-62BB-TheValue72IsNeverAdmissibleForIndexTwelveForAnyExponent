@@ -11,7 +11,7 @@ theorem kagey72_val (a b : ℕ) :
     (2 ^ a * 3 ^ b).factorization 2 = a ∧ (2 ^ a * 3 ^ b).factorization 3 = b := by
   rw [Nat.factorization_mul (by positivity) (by positivity), Nat.factorization_pow,
     Nat.factorization_pow, Nat.prime_two.factorization, Nat.prime_three.factorization]
-  simp [Finsupp.single_apply]
+  simp
 
 theorem kagey72_split (x y : ℕ) : 12 ^ x * 72 ^ y = 2 ^ (2 * x + 3 * y) * 3 ^ (x + 2 * y) := by
   rw [show (12 : ℕ) = 2 ^ 2 * 3 by norm_num, show (72 : ℕ) = 2 ^ 3 * 3 ^ 2 by norm_num,
@@ -44,7 +44,7 @@ theorem kagey72_primeFactors : (12 : ℕ).primeFactors = {2, 3} := by
   constructor
   · rintro ⟨hq, hd, -⟩
     have hle : q ≤ 12 := Nat.le_of_dvd (by norm_num) hd
-    interval_cases q <;> norm_num at hq hd ⊢
+    interval_cases q <;> revert hq hd <;> norm_num
   · rintro (rfl | rfl) <;> norm_num
 
 theorem wishpool_solution : wishpool_target_prop := by
